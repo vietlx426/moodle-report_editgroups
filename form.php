@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-require_once($CFG->libdir.'/formslib.php');
+require_once($CFG->libdir . '/formslib.php');
 
 
 /**
@@ -34,7 +34,6 @@ require_once($CFG->libdir.'/formslib.php');
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class report_editgroups_form extends moodleform {
-
     #[\Override]
     public function definition() {
         global $CFG, $COURSE, $DB;
@@ -122,7 +121,7 @@ class report_editgroups_form extends moodleform {
                     // Display activity name.
                     $iconmarkup = html_writer::empty_tag('img', [
                             'src' => $cm->get_icon_url(), 'class' => 'activityicon', 'alt' => '']);
-                    $stractivityname = html_writer::tag('strong' , $iconmarkup . $cm->name);
+                    $stractivityname = html_writer::tag('strong', $iconmarkup . $cm->name);
 
                     // Activity name shall be displayed only if any group mode setting is
                     // visible for the user check if group mode is enabled or
@@ -140,10 +139,15 @@ class report_editgroups_form extends moodleform {
                         VISIBLEGROUPS  => get_string('groupsvisible')];
 
                         // Create element name and append course module id to it.
-                        $elname = 'groupmode['.$cm->id.']';
+                        $elname = 'groupmode[' . $cm->id . ']';
                         // Add element to the form.
-                        $mform->addElement('select', $elname, get_string('groupmode',
-                                'group'), $groupoptions, NOGROUPS);
+                        $mform->addElement(
+                            'select',
+                            $elname,
+                            get_string('groupmode', 'group'),
+                            $groupoptions,
+                            NOGROUPS
+                        );
                         $mform->addHelpButton($elname, 'groupmode', 'group');
                          // If group mode is forced @ course level, then honour those settings.
                         if ($forcegroupmode) {
@@ -163,9 +167,13 @@ class report_editgroups_form extends moodleform {
                     // or if this activity available only to group members.
                     if ($isenabledgroupings) {
                         // Adding element(select box for grouping) to the form.
-                        $elname = 'groupingid['.$cm->id.']';
-                        $mform->addElement('select', $elname,
-                                get_string('grouping', 'group'), $options);
+                        $elname = 'groupingid[' . $cm->id . ']';
+                        $mform->addElement(
+                            'select',
+                            $elname,
+                            get_string('grouping', 'group'),
+                            $options
+                        );
                         $mform->addHelpButton($elname, 'grouping', 'group');
                         $mform->setDefault($elname, $cm->groupingid);
 
@@ -182,28 +190,39 @@ class report_editgroups_form extends moodleform {
                     // then the grouping selector should be disabled by default,
                     // but only if a grouping is not already set.
                     if (!$cm->groupingid) {
-                        if ($mform->elementExists('groupmode['.$cmid.']')
-                                && !$mform->elementExists('groupmembersonly['.$cmid.']')
-                                && !$forcegroupmode) {
-                            $mform->disabledif('groupingid['.$cmid.']',
-                                 'groupmode['.$cmid.']', 'eq', NOGROUPS);
-
-                        } else if (!$mform->elementExists('groupmode['.$cmid.']')
-                                && $mform->elementExists('groupmembersonly['.$cmid.']')) {
+                        if (
+                            $mform->elementExists('groupmode[' . $cmid . ']')
+                            && !$mform->elementExists('groupmembersonly[' . $cmid . ']')
+                            && !$forcegroupmode
+                        ) {
+                            $mform->disabledif(
+                                'groupingid[' . $cmid . ']',
+                                'groupmode[' . $cmid . ']',
+                                'eq',
+                                NOGROUPS
+                            );
+                        } else if (
+                            !$mform->elementExists('groupmode[' . $cmid . ']')
+                            && $mform->elementExists('groupmembersonly[' . $cmid . ']')
+                        ) {
                             // If group mode is not present and available to group
                             // members only is present,then grouping option
                             // should be disabled by default.
-                            $mform->disabledif('groupingid['.$cmid.']',
-                                 'groupmembersonly['.$cmid.']', 'notchecked');
-
-                        } else if (!$mform->elementExists('groupmode['.$cmid.']')
-                                && !$mform->elementExists('groupmembersonly['.$cmid.']')) {
+                            $mform->disabledif(
+                                'groupingid[' . $cmid . ']',
+                                'groupmembersonly[' . $cmid . ']',
+                                'notchecked'
+                            );
+                        } else if (
+                            !$mform->elementExists('groupmode[' . $cmid . ']')
+                            && !$mform->elementExists('groupmembersonly[' . $cmid . ']')
+                        ) {
                             // If groupmode and available to groupmembers only does
                             // not exist for a module, then grouping option should not exist
                             // for that module groupings have no use without
                             // groupmode or groupmembersonly.
-                            if ($mform->elementExists('groupingid['.$cmid.']')) {
-                                $mform->removeElement('groupingid['.$cmid.']');
+                            if ($mform->elementExists('groupingid[' . $cmid . ']')) {
+                                $mform->removeElement('groupingid[' . $cmid . ']');
                                 // Decrement the counter since an element is removed.
                                 $elementadded--;
                             }

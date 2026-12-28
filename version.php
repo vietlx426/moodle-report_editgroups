@@ -24,10 +24,10 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version   = 2025072200;
-$plugin->requires  = 2024042200;
+$plugin->version   = 2026122800;
+$plugin->requires  = 2025100600;
 $plugin->component = 'report_editgroups';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '2.8 for Moodle 4.4+';
+$plugin->release   = '2.9 for Moodle 5.1+';
 
 $plugin->outestssufficient = true;

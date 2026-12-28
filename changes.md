@@ -1,6 +1,13 @@
 # Change log for the Edit groups report
 
 
+## Changes in 2.9
+
+* This version is compatible with Moodle 5.1, 5.2 and 5.3.
+* Updated the CI workflow to test against newer Moodle, PHP and database versions.
+* Fixed coding style issues.
+
+
 ## Changes in 2.8
 
 * This version is compatible with Moodle 5.0.

@@ -37,8 +37,12 @@ function xmldb_report_editgroups_install() {
     // new cloned capabilities, and transfer the old permissions.
     if ($DB->record_exists('role_capabilities', ['capability' => 'coursereport/editgroups:view'])) {
         $DB->delete_records('role_capabilities', ['capability' => 'report/editgroups:view']);
-        $DB->set_field('role_capabilities', 'capability', 'report/editgroups:view',
-                ['capability' => 'coursereport/editgroups:view']);
+        $DB->set_field(
+            'role_capabilities',
+            'capability',
+            'report/editgroups:view',
+            ['capability' => 'coursereport/editgroups:view']
+        );
     }
 
     // This is a hack which is needed for cleanup of original coursereport_completion stuff.
@@ -46,7 +50,10 @@ function xmldb_report_editgroups_install() {
     capabilities_cleanup('coursereport_editgroups');
 
     // Update existing block page patterns.
-    $DB->set_field('block_instances', 'pagetypepattern', 'report-editgroups-index',
-            ['pagetypepattern' => 'course-report-editgroups-index']);
+    $DB->set_field(
+        'block_instances',
+        'pagetypepattern',
+        'report-editgroups-index',
+        ['pagetypepattern' => 'course-report-editgroups-index']
+    );
 }
-

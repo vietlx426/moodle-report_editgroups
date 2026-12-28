@@ -36,9 +36,14 @@ function report_editgroups_extend_navigation_course($navigation, $course, $conte
         if ($activitytype = optional_param('activitytype', '', PARAM_PLUGIN)) {
             $url->param('activitytype', $activitytype);
         }
-        $navigation->add(get_string( 'editgroups', 'report_editgroups' ),
-                $url, navigation_node::TYPE_SETTING,
-                null, null, new pix_icon('i/report', ''));
+        $navigation->add(
+            get_string('editgroups', 'report_editgroups'),
+            $url,
+            navigation_node::TYPE_SETTING,
+            null,
+            null,
+            new pix_icon('i/report', '')
+        );
     }
 }
 
@@ -53,6 +58,6 @@ function report_editgroups_page_type_list($pagetype, $parentcontext, $currentcon
     return [
         '*'                       => get_string('page-x', 'pagetype'),
         'report-*'                => get_string('page-report-x', 'pagetype'),
-        'report-editgroups-index' => get_string('page-report-editgroups-index',  'report_editgroups'),
+        'report-editgroups-index' => get_string('page-report-editgroups-index', 'report_editgroups'),
     ];
 }

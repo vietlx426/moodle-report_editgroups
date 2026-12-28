@@ -64,9 +64,11 @@ foreach ($modinfo->get_sections() as $sectionnum => $section) {
         $cm = $cms[$cmid];
 
         // Filter activities to those that are relevant to this report.
-        if (!$cm->uservisible ||
-                !(plugin_supports('mod', $cm->modname, FEATURE_GROUPS, true) ||
-                plugin_supports('mod', $cm->modname, FEATURE_GROUPINGS, false))) {
+        if (
+            !$cm->uservisible ||
+            !(plugin_supports('mod', $cm->modname, FEATURE_GROUPS, true) ||
+            plugin_supports('mod', $cm->modname, FEATURE_GROUPINGS, false))
+        ) {
             continue;
         }
 
@@ -83,8 +85,10 @@ if ($activitiesdisplayed <= REPORT_EDITGROUPS_ENABLE_FILTER_THRESHOLD) {
 // If activity count is above the threshold, activate the filter controls.
 if (!$activitytype && $activitiesdisplayed > REPORT_EDITGROUPS_ENABLE_FILTER_THRESHOLD) {
     reset($activitytypes);
-    redirect(new moodle_url('/report/editgroups/index.php',
-            ['id' => $id, 'activitytype' => key($activitytypes)]));
+    redirect(new moodle_url(
+        '/report/editgroups/index.php',
+        ['id' => $id, 'activitytype' => key($activitytypes)]
+    ));
 }
 
 // Creating form instance, passed course id as parameter to action url.
@@ -96,9 +100,7 @@ $returnurl = new moodle_url('/course/view.php', ['id' => $id]);
 if ($mform->is_cancelled()) {
     // Redirect to course view page if form is cancelled.
     redirect($returnurl);
-
 } else if ($data = $mform->get_data()) {
-
     $groupingids = [];
     $groupmodes = [];
     $groupmembersonly = [];
@@ -147,7 +149,8 @@ if ($mform->is_cancelled()) {
             if ($updatemod) {
                 // Updating $cm object in course_modules table.
                 $DB->update_record('course_modules', $cmod, false);
-            } else { // No group setting for this module, continue.
+            } else {
+                // No group setting for this module, continue.
                 continue;
             }
         }
@@ -166,11 +169,12 @@ $select->set_help_icon('activitytypefilter', 'report_editgroups');
 
 // Making log entry.
 $event = \report_editgroups\event\report_viewed::create(
-        ['context' => $coursecontext, 'other' => ['activitytype' => $activitytype]]);
+    ['context' => $coursecontext, 'other' => ['activitytype' => $activitytype]]
+);
 $event->trigger();
 
 // Set page title and page heading.
-$PAGE->set_title($course->shortname . ': ' . get_string('editgroups' , 'report_editgroups'));
+$PAGE->set_title($course->shortname . ': ' . get_string('editgroups', 'report_editgroups'));
 $PAGE->set_heading($course->fullname);
 
 // Displaying the form.
